@@ -6,7 +6,7 @@
 
 # OraBitNet
 
-OraBitNet 维护 Ora 系列项目：一套面向 React 的组件库 **uiora**，以及一个小说创作与阅读平台 **oranovel**。
+OraBitNet 维护 Ora 系列项目
 
 ## 项目一览
 
