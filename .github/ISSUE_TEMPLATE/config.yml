@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安装与使用文档
+    url: https://ui.orabit.net/docs
+    about: 安装、主题、可访问性与 Vite 配置
+  - name: 贡献指南
+    url: https://github.com/OraBitNet/.github/blob/main/CONTRIBUTING.md
+    about: 开发环境、分支、提交与 PR 自检
+  - name: 安全漏洞
+    url: https://github.com/OraBitNet/.github/blob/main/SECURITY.md
+    about: 请勿在公开 issue 中报告安全漏洞

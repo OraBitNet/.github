@@ -1,0 +1,58 @@
+name: Bug report
+description: 报告组件、registry、文档站或平台的问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: 受影响的项目
+      description: 组件名、页面路径、接口或仓库名
+      placeholder: button / /components/button / uiora-web
+    validations:
+      required: true
+  - type: dropdown
+    id: framework
+    attributes:
+      label: 使用环境
+      options:
+        - Next.js
+        - Vite
+        - 仅文档站
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: 浏览器与版本
+      placeholder: Chrome 131 / Safari 18
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从空白项目或页面开始，按顺序列出最小复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 如有控制台报错或截图，请一并附上
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图或录屏
+      description: 涉及界面的问题请附浅色与深色截图
+    validations:
+      required: false
