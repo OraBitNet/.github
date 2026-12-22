@@ -4,7 +4,6 @@
 
 请不要通过公开 issue 报告安全漏洞。请使用 GitHub 仓库的私密漏洞报告（Private vulnerability reporting，在受影响仓库的 Security 页面提交），或通过维护者公开资料中的私下联系方式联系。
 
-公开仓库已开启私密漏洞报告；私有仓库 `uiora-pro` 不开放公开报告入口，请直接联系维护者。
 
 报告中请尽量包含：
 
