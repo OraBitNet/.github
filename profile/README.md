@@ -1,7 +1,5 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OraBitNet/.github/main/assets/banner-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OraBitNet/.github/main/assets/banner-light.png">
-  <img alt="Ora — Build interfaces that feel finished." src="https://raw.githubusercontent.com/OraBitNet/.github/main/assets/banner-light.png">
+  <img alt="Ora — Build interfaces that feel finished." src="https://raw.githubusercontent.com/OraBitNet/.github/main/assets/logo.png">
 </picture>
 
 # OraBitNet
