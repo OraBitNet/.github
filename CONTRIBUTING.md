@@ -115,4 +115,4 @@ PR 描述里写清三件事：改了什么、为什么改、如何验证。涉�
 
 ## 许可
 
-uiora、uiora-web、oranovel-api 与 oranovel-web 以 MIT 许可证发布；你的贡献将以对应仓库的许可证发布。`uiora-pro` 为私有项目，不在此列。
+uiora、uiora-web、oranovel-api 与 oranovel-web 以 MIT 许可证发布；你的贡献将以对应仓库的许可证发布。
