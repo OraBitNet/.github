@@ -1,6 +1,6 @@
 # 贡献指南
 
-感谢你愿意改进 OraBitNet 的项目。Bug 报告、可访问性修复、文档补充与组件建议都欢迎。
+感谢你愿意改进 OraBitNet 的项目。缺陷报告、可访问性修复、文档补充、测试与组件建议都欢迎。
 
 本文件是组织级通用指南；各仓库的详细约定以仓库内的 `CLAUDE.md` 与 `CONTRIBUTING.md` 为准。
 
@@ -8,44 +8,42 @@
 
 - 较大的改动先开 issue，对齐范围与方案，再投入实现。
 - 搜索已有 issue，避免重复。
-- 一个 PR 只做一件事；新增或修改一个组件，不要顺手重构无关文件。
-- 参与本项目即表示同意遵守 [行为准则](./CODE_OF_CONDUCT.md)。
+- 一个 PR 只处理一个明确目标，避免混入无关重构。
+- 参与本项目即表示同意遵守[行为准则](https://github.com/OraBitNet/.github/blob/main/CODE_OF_CONDUCT.md)。
+- 安全漏洞不要发到公开 issue，请使用[安全政策](https://github.com/OraBitNet/.github/blob/main/SECURITY.md)中的私密报告渠道。
 
 ## 仓库分工
 
 | 仓库 | 负责 | 质量门禁 |
 | --- | --- | --- |
 | [uiora](https://github.com/OraBitNet/uiora) | 组件源码、CSS Modules、设计 token、`registry.ts` 声明与分发校验 | `npm run check` |
-| [uiora-web](https://github.com/OraBitNet/uiora-web) | 文档站、示例、Props 表、可访问性说明与分发入口 | `npm run check` + `next build` |
+| [uiora-web](https://github.com/OraBitNet/uiora-web) | 文档站、示例、Props 表、只读 MCP、Skills over MCP 与静态 Skill 包 | `npm run check` + `npm run build` |
 | [oranovel-api](https://github.com/OraBitNet/oranovel-api) | 小说平台后端（Go） | 见仓库 `Makefile` / `README.md` |
 | [oranovel-web](https://github.com/OraBitNet/oranovel-web) | 小说平台前端（Next.js） | 见仓库 `README.md` |
 
-`uiora-pro` 是私有仓库，不接受外部贡献。
-
 ## uiora 与 uiora-web 的关系
 
-uiora 没有开发服务器。要预览组件，需要同时检出两个仓库，在 uiora 构建产物后让 uiora-web 消费本地产物：
+uiora 没有开发服务器。要预览组件，需要将两个仓库检出为同级目录，并在 uiora 完成构建后让 uiora-web 消费本地产物：
 
 ```bash
-# 终端 1：构建产物并静态托管
-cd uiaro
+# 构建组件、预览与公开分发产物
+cd uiora
 npm install
-npm run registry:build
-npm run preview:build
-python -m http.server 8081 --directory public
-```
+npm run check
 
-```bash
-# 终端 2：生成本地元数据并启动站点
-cd uiora-web
+# 同步元数据并启动文档站
+cd ../uiora-web
 npm install
-UIORA_REGISTRY_URL=http://127.0.0.1:8081 npm run generate:registry
+npm run generate:registry
+npm run generate:docs
 npm run dev
 ```
 
+macOS、Linux 与 WSL 使用 `cd uiora` 和 `cd ../uiora-web`。Windows PowerShell 使用 `cd ..\uiora` 和 `cd ..\uiora-web`。
+
 ## 开发环境
 
-需要 Node.js 22.18 或更高版本（oranovel-api 需要对应版本的 Go 工具链）。
+uiora 与 uiora-web 需要 Node.js 24 或更高版本。oranovel-api 需要仓库文档声明的 Go 工具链。
 
 ```bash
 npm install
@@ -76,10 +74,10 @@ chore(ci): run registry build on pull requests
 ## 新增或修改 uiora 组件
 
 1. 在 `registry/uiora/<name>/` 下创建或修改 `<name>.tsx` 与 `<name>.module.css`
-2. 在 `registry/registry.ts` 注册：分类、依赖、文件、`whenToUse`
-3. 运行 `npm run check`
-4. 切换到 uiora-web：用 `npx shadcn@latest add @uiora/<name>` 安装，运行 `npm run generate:registry`，补 `content/props.ts`、`content/a11y.ts`、`components/site/examples.tsx`，再运行 `npm run check` 与 `npm run dev`
-5. 在两个仓库分别开 PR，并在描述里互相引用
+2. 在 `registry/items/<kind>/<name>.ts` 导出一份 `item` 声明，填写双语描述、依赖、`whenToUse`、附加文件与示例数据
+3. 在 uiora 运行 `npm run check`，确认类型、测试、独立安装、registry、预览与公开产物全部通过
+4. 在 uiora-web 运行 `npm run generate:registry` 和 `npm run generate:docs`，补充 Props、可访问性与示例，再运行 `npm run check`
+5. 两个仓库分别开 PR，并在描述里互相引用
 
 详细清单见 uiora 仓库 `CLAUDE.md` 的“新增组件检查清单”。
 
@@ -108,6 +106,7 @@ npm run registry:build   # 涉及分发产物时
 - [ ] 开启 reduced motion 后没有位移或缩放动画
 - [ ] Props、示例与可访问性说明已同步
 - [ ] 没有提交 `public/r`、`cache` 等生成物
+- [ ] 没有把账户、支付、私有 registry 或其他商业化入口重新引入公开项目
 
 ## Pull Request
 
@@ -115,4 +114,4 @@ PR 描述里写清三件事：改了什么、为什么改、如何验证。涉�
 
 ## 许可
 
-uiora、uiora-web、oranovel-api 与 oranovel-web 以 MIT 许可证发布；你的贡献将以对应仓库的许可证发布。`uiora-pro` 为私有项目，不在此列。
+uiora、uiora-web、oranovel-api 与 oranovel-web 以 MIT 许可证发布；你的贡献将以对应仓库的许可证发布。
